@@ -1,10 +1,4 @@
 from . import __version__ as app_version
-from erpnext.buying.doctype.request_for_quotation.request_for_quotation import (
-    RequestforQuotation,
-)
-from .rfq_opening_process.doctype.request_for_quotation.request_for_quotation import (
-    send_to_supplier,
-)
 
 app_name = "rfq_opening_process"
 app_title = "RFQ Opening Process"
@@ -194,7 +188,16 @@ override_whitelisted_methods = {
 # 	}
 # ]
 
-RequestforQuotation.send_to_supplier = send_to_supplier
+try:
+    from erpnext.buying.doctype.request_for_quotation.request_for_quotation import (
+        RequestforQuotation,
+    )
+    from .rfq_opening_process.doctype.request_for_quotation.request_for_quotation import (
+        send_to_supplier,
+    )
+    RequestforQuotation.send_to_supplier = send_to_supplier
+except ImportError:
+    pass
 
 # Authentication and authorization
 # --------------------------------
